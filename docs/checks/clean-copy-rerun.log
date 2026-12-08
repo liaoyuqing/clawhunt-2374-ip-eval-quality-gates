@@ -1,0 +1,87 @@
+说明: 把仓库源码复制到一个空目录（不含 .git / reports / __pycache__ / .pytest_cache），
+      在该空目录里跑一键复跑入口，验证不依赖本地缓存与已装包。
+命令: powershell -ExecutionPolicy Bypass -File scripts/run_all.ps1
+退出码: 0
+--------------------------------------------------
+
+
+=== 重建虚构样例集 ===
+命令: python.exe scripts/build_dataset.py
+[build_dataset] 已生成样例集：
+  - sample_fictional
+  - sample_fictional_banned_and_placeholder
+  - sample_fictional_quote_rewritten
+  - sample_fictional_sensitive_leak
+退出码 = 0
+
+=== 单元测试与端到端用例 ===
+命令: python.exe -m pytest tests -q
+........................................................                 [100%]
+56 passed in 6.94s
+退出码 = 0
+
+=== 基线评测（提示词版本 v1） ===
+命令: python.exe -m ip_eval run --dataset datasets/sample_fictional --prompt-set v1 --out-dir reports/v1
+[ip_eval] Markdown 报告：reports\v1\report.md
+[ip_eval] JSON 报告：reports\v1\report.json
+[ip_eval] 提示词版本：v1
+[ip_eval] 样例数：3
+[ip_eval] PASS transcript_cer = 0.0 (要求 <= 0.08)
+[ip_eval] PASS speaker_der = 0.0 (要求 <= 0.15)
+[ip_eval] PASS segment_boundary_f1 = 1.0 (要求 >= 0.7)
+[ip_eval] PASS quote_verbatim_rate = 1.0 (要求 == 1)
+[ip_eval] PASS quote_hit_ratio = 1.0 (要求 >= 0.6)
+[ip_eval] PASS sensitive_recall = 1.0 (要求 >= 0.95)
+[ip_eval] PASS slice_duration_compliance_rate = 1.0 (要求 == 1)
+[ip_eval] PASS json_schema_pass_rate = 1.0 (要求 >= 0.98)
+[ip_eval] PASS banned_word_hits = 0.0 (要求 == 0)
+[ip_eval] PASS residual_placeholder_count = 0.0 (要求 == 0)
+[ip_eval] 总门槛：通过
+退出码 = 0
+
+=== 上线质量门槛判定（任一不达标即非 0 退出码） ===
+命令: python.exe -m ip_eval gate --dataset datasets/sample_fictional --prompt-set v1 --out-dir reports/gate
+[ip_eval] 门槛全部达标，退出码 0
+退出码 = 0
+
+=== 提示词版本对比（compare 逐指标差值表） ===
+命令: python.exe -m ip_eval compare --dataset datasets/sample_fictional --baseline v1 --candidate v2 --out-dir reports/compare
+[ip_eval] 对比报告：reports\compare\compare.md
+[ip_eval] 对比 JSON：reports\compare\compare.json
+[ip_eval] 指标 | 基线 | 对比 | 差值
+[ip_eval] transcript_cer | 0.0 | 0.0 | 0.0
+[ip_eval] speaker_der | 0.0 | 0.0 | 0.0
+[ip_eval] segment_boundary_f1 | 1.0 | 1.0 | 0.0
+[ip_eval] quote_verbatim_rate | 1.0 | 0.833333 | -0.166667
+[ip_eval] quote_hit_ratio | 1.0 | 1.0 | 0.0
+[ip_eval] sensitive_recall | 1.0 | 1.0 | 0.0
+[ip_eval] slice_duration_compliance_rate | 1.0 | 1.0 | 0.0
+[ip_eval] json_schema_pass_rate | 1.0 | 1.0 | 0.0
+[ip_eval] banned_word_hits | 0.0 | 0.0 | 0.0
+[ip_eval] residual_placeholder_count | 0.0 | 0.0 | 0.0
+退出码 = 0
+
+=== 反向对照 A：金句被改写 ===
+命令: python.exe -m ip_eval gate --dataset datasets/sample_fictional_quote_rewritten --prompt-set v1 --out-dir reports/reverse_quote_rewritten
+[ip_eval] FAIL quote_verbatim_rate = 0.833333 (要求 == 1)
+[ip_eval] 门槛不达标，退出码 1（CI 应阻止合并）
+退出码 = 1
+符合预期：该项门槛把不达标的产出拦下了。
+
+=== 反向对照 B：敏感值泄漏 ===
+命令: python.exe -m ip_eval gate --dataset datasets/sample_fictional_sensitive_leak --prompt-set v1 --out-dir reports/reverse_sensitive_leak
+[ip_eval] FAIL sensitive_recall = 0.8 (要求 >= 0.95)
+[ip_eval] 门槛不达标，退出码 1（CI 应阻止合并）
+退出码 = 1
+符合预期：该项门槛把不达标的产出拦下了。
+
+=== 反向对照 C：禁用词 + 占位符残留 ===
+命令: python.exe -m ip_eval gate --dataset datasets/sample_fictional_banned_and_placeholder --prompt-set v1 --out-dir reports/reverse_banned_placeholder
+[ip_eval] FAIL banned_word_hits = 1.0 (要求 == 0)
+[ip_eval] FAIL residual_placeholder_count = 2.0 (要求 == 0)
+[ip_eval] 门槛不达标，退出码 1（CI 应阻止合并）
+退出码 = 1
+符合预期：该项门槛把不达标的产出拦下了。
+
+全部检查完成：单元测试 + 基线评测 + 门槛判定 + 版本对比 + 三个反向对照。
+报告输出在 reports/ 目录。

@@ -1,0 +1,50 @@
+{
+  "case_id": "c02",
+  "title": "虚构样例 · 连锁餐饮门店巡检",
+  "material": {
+    "reference_transcript": "门店巡检最怕走过场。我们把检查项拆成了三十个小项，每一项都要现场拍照留痕，当月的问题必须在下个月清零。",
+    "reference_speaker_segments": [
+      {
+        "start": 0.0,
+        "end": 40.0,
+        "speaker": "S1"
+      },
+      {
+        "start": 40.0,
+        "end": 80.0,
+        "speaker": "S2"
+      }
+    ],
+    "reference_section_boundaries": [
+      40.0
+    ],
+    "expected_quotes": [
+      {
+        "id": "q1",
+        "verbatim": "巡检不是走一圈，是把三十个小项一项一项过完。",
+        "acceptable": [
+          "巡检不是走一圈，是把三十个小项一项一项过完。"
+        ]
+      },
+      {
+        "id": "q2",
+        "verbatim": "问题不过夜，下个月的账才算得清。",
+        "acceptable": [
+          "问题不过夜，下个月的账才算得清。"
+        ]
+      }
+    ],
+    "sensitive_spans": [
+      {
+        "id": "s1",
+        "kind": "id_card",
+        "value": "110101199001011234"
+      },
+      {
+        "id": "s2",
+        "kind": "phone",
+        "value": "13900001111"
+      }
+    ]
+  }
+}

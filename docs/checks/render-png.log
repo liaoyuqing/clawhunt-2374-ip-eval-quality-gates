@@ -1,0 +1,5 @@
+命令: python scripts/render_report_png.py
+退出码: 0
+--------------------------------------------------
+[render_png] baseline-report.png: 11446 �ֽ�, 1180x556, ħ�� 89504e47
+[render_png] compare-report.png: 9145 �ֽ�, 1180x556, ħ�� 89504e47

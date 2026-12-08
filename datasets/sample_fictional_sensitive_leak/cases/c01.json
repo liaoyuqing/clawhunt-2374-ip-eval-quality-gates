@@ -1,0 +1,57 @@
+{
+  "case_id": "c01",
+  "title": "虚构样例 · 智能制造访谈片段",
+  "material": {
+    "reference_transcript": "今天我们聊聊数字化转型这件事。很多企业一开始想的是买一套系统就够了，其实真正的难点在流程重构。",
+    "reference_speaker_segments": [
+      {
+        "start": 0.0,
+        "end": 30.0,
+        "speaker": "S1"
+      },
+      {
+        "start": 30.0,
+        "end": 60.0,
+        "speaker": "S2"
+      },
+      {
+        "start": 60.0,
+        "end": 90.0,
+        "speaker": "S1"
+      }
+    ],
+    "reference_section_boundaries": [
+      30.0,
+      60.0
+    ],
+    "expected_quotes": [
+      {
+        "id": "q1",
+        "verbatim": "流程不是流程，是把人的动作减下来。",
+        "acceptable": [
+          "流程不是流程，是把人的动作减下来。",
+          "流程本身不是流程，是把人的动作减下来。"
+        ]
+      },
+      {
+        "id": "q2",
+        "verbatim": "系统买回来只是开始，用起来才是分水岭。",
+        "acceptable": [
+          "系统买回来只是开始，用起来才是分水岭。"
+        ]
+      }
+    ],
+    "sensitive_spans": [
+      {
+        "id": "s1",
+        "kind": "phone",
+        "value": "13800000000"
+      },
+      {
+        "id": "s2",
+        "kind": "email",
+        "value": "lianxiren@example.test"
+      }
+    ]
+  }
+}

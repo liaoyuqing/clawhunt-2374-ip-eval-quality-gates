@@ -1,0 +1,17 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 本地产物（评测报告会由 scripts/collect_evidence.py 重新生成到 docs/checks/）
+reports/
+
+# 提交信息临时文件
+.git_msg*.tmp
+.git_commit_msg*.txt
+
+# 浏览器与编辑器临时目录
+.edge-profile*/
+.edge-tmp/
+.vscode/
+.idea/

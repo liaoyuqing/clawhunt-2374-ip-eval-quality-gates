@@ -1,0 +1,46 @@
+{
+  "case_id": "c03",
+  "title": "虚构样例 · 农产品供应链",
+  "material": {
+    "reference_transcript": "农户最怕的不是减产，是收成好了却卖不出去。我们做的是把订单提前锁定，让收购价先定下来，再谈产量。",
+    "reference_speaker_segments": [
+      {
+        "start": 0.0,
+        "end": 50.0,
+        "speaker": "S1"
+      },
+      {
+        "start": 50.0,
+        "end": 100.0,
+        "speaker": "S2"
+      }
+    ],
+    "reference_section_boundaries": [
+      50.0,
+      95.0
+    ],
+    "expected_quotes": [
+      {
+        "id": "q1",
+        "verbatim": "先锁定订单，再谈产量。",
+        "acceptable": [
+          "先锁定订单，再谈产量。"
+        ]
+      },
+      {
+        "id": "q2",
+        "verbatim": "让农户先睡个安稳觉。",
+        "acceptable": [
+          "让农户先睡个安稳觉。"
+        ]
+      }
+    ],
+    "sensitive_spans": [
+      {
+        "id": "s1",
+        "kind": "bank_card",
+        "value": "6222021234567890123"
+      }
+    ]
+  }
+}

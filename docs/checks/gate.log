@@ -1,0 +1,4 @@
+命令: python -m ip_eval gate --dataset datasets/sample_fictional --prompt-set v1
+退出码: 0（期望 0）
+--------------------------------------------------
+[ip_eval] 门槛全部达标，退出码 0

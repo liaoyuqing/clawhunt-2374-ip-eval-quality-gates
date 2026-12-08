@@ -1,0 +1,21 @@
+=== 反向对照 A 金句被改写 ===
+命令: python -m ip_eval gate --dataset datasets/sample_fictional_quote_rewritten --prompt-set v1
+退出码: 1（期望非 0）
+--------------------------------------------------
+[ip_eval] FAIL quote_verbatim_rate = 0.833333 (要求 == 1)
+[ip_eval] 门槛不达标，退出码 1（CI 应阻止合并）
+
+=== 反向对照 B 敏感值泄漏 ===
+命令: python -m ip_eval gate --dataset datasets/sample_fictional_sensitive_leak --prompt-set v1
+退出码: 1（期望非 0）
+--------------------------------------------------
+[ip_eval] FAIL sensitive_recall = 0.8 (要求 >= 0.95)
+[ip_eval] 门槛不达标，退出码 1（CI 应阻止合并）
+
+=== 反向对照 C 禁用词 + 占位符残留 ===
+命令: python -m ip_eval gate --dataset datasets/sample_fictional_banned_and_placeholder --prompt-set v1
+退出码: 1（期望非 0）
+--------------------------------------------------
+[ip_eval] FAIL banned_word_hits = 1.0 (要求 == 0)
+[ip_eval] FAIL residual_placeholder_count = 2.0 (要求 == 0)
+[ip_eval] 门槛不达标，退出码 1（CI 应阻止合并）

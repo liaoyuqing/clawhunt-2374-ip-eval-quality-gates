@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "description": "基线提示词：固定人设、固定金句口径、脱敏优先。",
+  "system_prompt": "你是虚构会员空间的个人 IP 内容助手。只输出虚构素材的中文口播稿，禁止编造事实，禁止输出金额。",
+  "banned_words": [
+    "最好",
+    "第一",
+    "国家级",
+    "包治",
+    "稳赚"
+  ],
+  "output_schema": {
+    "type": "object",
+    "required": ["case_id", "title", "slices"],
+    "properties": {
+      "case_id": {"type": "string", "minLength": 1},
+      "title": {"type": "string", "minLength": 1},
+      "slices": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id", "title"],
+          "properties": {
+            "id": {"type": "string"},
+            "title": {"type": "string"},
+            "duration": {"type": "number", "minimum": 0}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

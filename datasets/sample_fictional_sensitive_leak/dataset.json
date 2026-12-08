@@ -1,0 +1,7 @@
+{
+  "name": "sample_fictional_sensitive_leak",
+  "description": "全部内容为虚构数据，仅用于个人 IP 内容助手的离线评测。",
+  "case_count": 3,
+  "fictional": true,
+  "notes": "评测只衡量草稿质量；产出在生产中一律进复核队列，不得直接对外发送。"
+}
